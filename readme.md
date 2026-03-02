@@ -1,52 +1,37 @@
-<h1>Build a local RAG with Ollama</h1>
-
-<h2>Watch the full tutorial on my YouTube Channel</h2>
-<div>
-
-<a href="https://youtu.be/c5jHhMXmXyo">
-    <img src="thumbnail_small.png" alt="Thomas Janssen Youtube" width="200"/>
-</a>
-</div>
+<h1>Local RAG with Ollama Prof of Concept</h1>
 
 <h2>Prerequisites</h2>
 <ul>
   <li>Python 3.11+</li>
+  <li>uv 0.10.4+</li>
 </ul>
 
 <h2>Installation</h2>
 <h3>1. Clone the repository:</h3>
 
 ```
-git clone https://github.com/ThomasJanssen-tech/Local-RAG-with-Ollama
-cd Local-RAG-With-Ollama
+git clone https://github.com/lCamiloR/local-ollama-rag
+cd local-ollama-rag
 ```
 
 <h3>2. Create a virtual environment</h3>
 
 ```
-python -m venv venv
+uv init
 ```
 
 <h3>3. Activate the virtual environment</h3>
 
 ```
-venv\Scripts\Activate
-(or on Mac): source venv/bin/activate
+.venv\Scripts\Activate
+(or on Mac): source .venv/bin/activate
 ```
 
 <h3>4. Install libraries</h3>
 
 ```
-pip install -r requirements.txt
+uv sync
 ```
-
-<h3>5. Add Bright Data API Key</h3>
-<ul>
-<li>Get your $15 Bright Data credits: https://brdta.com/tomstechacademy</li>
-<li>Rename the .env.example file to .env</li>
-<li>Add your Bright Data API key</li>
-<li><i>If you want to use ChatGPT or Anthropic models, add an API key (not required for Ollama)</i></li>
-</ul>
 
 <h2>Executing the scripts</h2>
 
@@ -55,9 +40,8 @@ pip install -r requirements.txt
 - Execute the following command:
 
 ```
-python run 1_scraping_wikipedia.py
-python run 2_chunking_embedding_ingestion.py
-streamlit run 3_chatbot.py
+python run src/embedding_ingestion.py
+streamlit run src/chatbot.py
 ```
 
 <h2>Further reading</h2>

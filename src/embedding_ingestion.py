@@ -2,7 +2,6 @@
 The script reads text files from a specified folder, extracts relevant information, and stores the embeddings along with metadata such as source URL and title.
 """
 
-from dotenv import load_dotenv
 import os
 from langchain_chroma import Chroma
 from langchain_ollama import OllamaEmbeddings
@@ -10,7 +9,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from uuid import uuid4
 import shutil
 
-load_dotenv()
+from config import BOT_SETTINGS
 
 class EmbeddingIngestion:
 
@@ -66,8 +65,8 @@ class EmbeddingIngestion:
 
 if __name__ == "__main__":
     embedding_ingestion = EmbeddingIngestion(
-        embedding_model=os.getenv("EMBEDDING_MODEL"),
-        collection_name=os.getenv("COLLECTION_NAME"),
-        database_location=os.getenv("DATABASE_LOCATION")
+        embedding_model=BOT_SETTINGS.EMBEDDING_MODEL,
+        collection_name=BOT_SETTINGS.COLLECTION_NAME,
+        database_location=BOT_SETTINGS.DATABASE_LOCATION
     )
     embedding_ingestion.chunk_embed_ingest()

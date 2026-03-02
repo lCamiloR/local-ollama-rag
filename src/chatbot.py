@@ -1,9 +1,4 @@
-# import basics
-import os
-from dotenv import load_dotenv
-
 # import streamlit
-from pydantic_settings import BaseSettings
 import streamlit as st
 
 # import langchain
@@ -17,19 +12,9 @@ from langchain_core.prompts import PromptTemplate
 from langchain_core.tools import tool
 from logging import getLogger
 
-load_dotenv()
+from config import BOT_SETTINGS
 
 logger = getLogger(__name__)
-
-# load environment variables
-class BotSettings(BaseSettings):
-    EMBEDDING_MODEL: str
-    COLLECTION_NAME: str
-    DATABASE_LOCATION: str
-    CHAT_MODEL: str
-    MODEL_PROVIDER: str
-
-BOT_SETTINGS = BotSettings()
 
 class Chatbot:
 
@@ -88,9 +73,8 @@ class Chatbot:
 
             if isinstance(query, dict):
                 query = query.get("value") or query.get("query") or str(query)
-            logger.info(f"Query: {query}")
 
-            retrieved_docs = self.vector_store.similarity_search(query, k=10, filter={"title": "sr71_blackbird.txt"})
+            retrieved_docs = self.vector_store.similarity_search(query, k=10)
 
             serialized = ""
 
@@ -138,8 +122,6 @@ class Chatbot:
                 st.session_state.messages.append(HumanMessage(user_question))
 
             # invoking the agent
-            print(f"{user_question=}")
-            print(f"{st.session_state.messages=}")
             result = agent_executor.invoke({"input": user_question, "chat_history":st.session_state.messages})
 
             ai_message = result["output"]
